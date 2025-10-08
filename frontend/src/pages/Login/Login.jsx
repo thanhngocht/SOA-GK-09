@@ -23,7 +23,7 @@ export default function Login() {
     setLoading(true);
     try {
       const data = await login({ username, password });  // ⬅️ gọi service
-      alert(`Xin chào ${data.username}`);
+      // alert(`Xin chào ${data.username}`);
       navigate("/home");
     } catch (error) {
       const msg = error?.response?.data?.detail || "Có lỗi xảy ra khi đăng nhập";

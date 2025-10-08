@@ -6,6 +6,11 @@ import httpx
 
 AUTH_BASE = "http://localhost:8001/auth"
 USER_BASE = "http://localhost:8002"
+STUDENTFEE_BASE = "http://localhost:8003/studentfee"
+PAYMENT_BASE = "http://localhost:8004/payment"
+
+
+
 USER_FWD_PREFIX = "/user"   # "" nếu user-svc không prefix
 
 TIMEOUT_SECS = 30.0
@@ -100,3 +105,21 @@ async def gw_user(path: str, request: Request):
 @app.get("/", tags=["gateway"])
 def root():
     return {"message": "API Gateway running"}
+
+
+# ===== STUDENTFEE =====
+@app.api_route("/studentfee/{path:path}",
+               methods=["GET","POST","PUT","PATCH","DELETE","OPTIONS","HEAD"],
+               tags=["studentfee"])
+async def gw_studentfee(path: str, request: Request):
+    return await _proxy(request, f"{STUDENTFEE_BASE}/{path}".rstrip("/"))
+
+
+
+# ===== PAYMENT =====
+@app.api_route("/payment/{path:path}",
+               methods=["GET","POST","PUT","PATCH","DELETE","OPTIONS","HEAD"],
+               tags=["payment"])
+async def gw_payment(path: str, request: Request):
+    return await _proxy(request, f"{PAYMENT_BASE}/{path}".rstrip("/"))
+

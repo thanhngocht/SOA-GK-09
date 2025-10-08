@@ -32,8 +32,8 @@ def login_auth(username: str, password: str) -> LoginResponse:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
 
     token_data = {
-        "sub": auth["username"],
-        "user_id": auth.get("external_user_id"),
+        "sub": auth["external_user_id"],
+        "username": auth.get("username"),
     }
     print(f"[AuthService] Login success, token_data={token_data}")
     access_token = create_access_token(token_data)

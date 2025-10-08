@@ -193,14 +193,45 @@
   background: var(--brand-2); color:#fff;
 }
 
-/* --------- Footer --------- */
-.footer{ 
-  height: 200px; 
-  background: var(--footer); 
-  margin-top: 40px; 
-  border-top: 1px solid #05355f; 
-  color: rgb(223, 223, 223);
+/* --------------------------*/
+.payment-agreement {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;  /* tạo khoảng cách với nút bên dưới */
+  justify-content: flex-start;
 }
+
+.payment-button {
+  display: block;
+  margin-left: 0;        /* căn trái */
+}
+
+
+/* --------- Footer --------- */
+.footer {
+  background: var(--footer);
+  color: rgb(223, 223, 223);
+  border-top: 1px solid #05355f;
+  margin-top: 40px;
+  padding: 15px 40px;
+  text-align: left;
+  height: auto;
+  display: block;
+}
+
+.footer p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* tô màu nổi bật cho cụm "Group 09, TDTU" */
+.footer .highlight {
+  color: #9a9a24;
+  font-weight: 600;
+}
+
 
 /* Pill */
 .pill-row{margin:18px 0}
@@ -246,6 +277,24 @@
   margin-top: 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
+}
+.modal-content #confirm {
+  margin: 0 8px; /* tạo khoảng cách ngang giữa các nút */
+}
+
+.link-button {
+  background: none;
+  border: none;
+  color: #1b4683;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 15px;
+}
+
+.btn--disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: not-allowed;
 }
 
 /* --------- Responsive --------- */

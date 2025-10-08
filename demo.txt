@@ -4,6 +4,8 @@ Backend:
 cd backend
 uvicorn auth.main:app --reload --port 8001
 uvicorn users.main:app --reload --port 8002
+uvicorn studentfee.main:app --reload --port 8003
+uvicorn payment.main:app --reload --port 8004
 uvicorn gateway.main:app --reload --port 8000
 
 
